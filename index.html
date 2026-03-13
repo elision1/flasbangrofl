@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Flashbang</title>
+    <style>
+        body {
+            margin: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            background-color: #222;
+            font-family: sans-serif;
+            overflow: hidden;
+        }
+
+       
+        #flash-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: white;
+            opacity: 0;
+            pointer-events: none; 
+            z-index: 9999;
+        }
+
+        
+        .flash-active {
+            animation: flash-animation 0.5s ease-out;
+        }
+
+        @keyframes flash-animation {
+            0% { opacity: 1; }
+            100% { opacity: 0; }
+        }
+
+        button {
+            padding: 15px 30px;
+            font-size: 20px;
+            cursor: pointer;
+            border: none;
+            border-radius: 50px;
+            background: #ffffff;
+            color: rgb(0, 0, 0);
+            box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+            transition: transform 0.1s;
+        }
+
+        button:active {
+            transform: scale(0.95);
+        }
+    </style>
+</head>
+<body>
+
+   
+    <div id="flash-overlay"></div>
+
+    <button id="flash-btn">Флешка</button>
+
+
+    <audio id="flash-sound" src="flash.mp3"></audio>
+
+
+  <script>
+        const btn = document.getElementById('flash-btn');
+        const overlay = document.getElementById('flash-overlay');
+        const sound = document.getElementById('flash-sound');
+
+        btn.addEventListener('click', () => {
+            
+            sound.currentTime = 0;
+            sound.play();
+
+            
+            setTimeout(() => {
+                overlay.classList.remove('flash-active');
+                void overlay.offsetWidth; 
+                overlay.classList.add('flash-active');
+            }, 320); 
+        });
+    </script>
+
+</body>
+</html>
